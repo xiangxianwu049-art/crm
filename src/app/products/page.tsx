@@ -1,0 +1,3 @@
+import { Icon } from "@/components/icon";
+const products=[["个人信用贷","最高 100 万","年化 3.6% 起","个人客户"],["企业经营贷","最高 1000 万","年化 3.2% 起","小微企业"],["房产抵押贷","最高 3000 万","年化 2.9% 起","房产持有人"]];
+export default function Page(){return <><div className="page-heading"><div><span className="eyebrow">系统管理</span><h2>产品管理</h2><p>维护可销售的信贷产品及准入条件。</p></div><button className="primary"><Icon name="plus" size={16}/>新增产品</button></div><div className="product-grid">{products.map((p,i)=><article className="panel product-card" key={p[0]}><div className={`metric-icon metric-${i}`}><Icon name="note"/></div><span>销售中</span><h3>{p[0]}</h3><p>{p[3]}</p><dl><div><dt>额度</dt><dd>{p[1]}</dd></div><div><dt>参考利率</dt><dd>{p[2]}</dd></div></dl><button>编辑产品</button></article>)}</div></>}
